@@ -2,7 +2,7 @@ const redis=require('redis')
 
 const redisClient = redis.createClient({
     username: 'default',
-    password: '9gpSO1axx9Q5QWOKJ3owi0cA9cs8ZAXw',
+    password: process.env.REDIS_PASSWORD,
     socket: {
         host: 'redis-15072.c12.us-east-1-4.ec2.cloud.redislabs.com',
         port: 15072

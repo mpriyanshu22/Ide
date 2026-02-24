@@ -1,0 +1,57 @@
+const mongoose=require('mongoose');
+const {Schema}=mongoose;
+
+const submissionSchema=new Schema({
+    problem_id:{
+        type:Schema.Types.ObjectId,
+        ref:'Problem',
+        required:true,
+    },
+    user_id:{
+        type:Schema.Types.ObjectId,
+        ref:'user',
+        required:true,
+    },
+    code:{
+            type:String,
+            required:true,
+        },
+    language:{
+            type:String,
+            required:true,
+        },    
+    runtime:{
+        type:Number,
+        default:0,
+    },
+    memory:{
+        type:Number,
+        default:0,
+    },
+    status:{
+        type:String,
+        enum:['pending','accepted','wrong','error'],
+        default:'pending'
+    },
+    difficulty:{
+        type:String,
+        enum:["Easy","Medium","Hard"],
+        required:true,
+    },
+    testcasespassed:{
+     type:Number,
+     default:0,
+   },
+   totaltestcases:{
+     type:Number,
+     default:0,
+   },
+   errormessage:{
+    type:String,
+    default:'',
+   }    
+},
+{timestamps:true})
+
+const Submission=mongoose.model("submissions",submissionSchema);
+module.exports=Submission;
